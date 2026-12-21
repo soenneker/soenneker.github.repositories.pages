@@ -26,7 +26,7 @@ public sealed class GitHubRepositoriesPagesUtil : IGitHubRepositoriesPagesUtil
 
     public async ValueTask<Page?> Get(string owner, string repo, CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Getting GitHub Pages information for repo ({owner}/{repo})...", owner, repo);
+        GitHubRepositoriesPagesLog.Get(_logger, owner, repo, null);
 
         GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
         PagesRequestBuilder? pagesClient = client.Repos[owner][repo].Pages;
@@ -38,15 +38,14 @@ public sealed class GitHubRepositoriesPagesUtil : IGitHubRepositoriesPagesUtil
         }
         catch (BasicError ex) when (ex.ResponseStatusCode == 404)
         {
-            if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("GitHub Pages is not configured for {owner}/{repo}", owner, repo);
+            GitHubRepositoriesPagesLog.NotConfigured(_logger, owner, repo, null);
             return null;
         }
     }
 
     public async ValueTask<Page?> Create(string owner, string repo, ReposCreatePagesSiteRequest request, CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Creating GitHub Pages site for repo ({owner}/{repo})...", owner, repo);
+        GitHubRepositoriesPagesLog.Create(_logger, owner, repo, null);
 
         GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
         PagesRequestBuilder? pagesClient = client.Repos[owner][repo].Pages;
@@ -56,7 +55,7 @@ public sealed class GitHubRepositoriesPagesUtil : IGitHubRepositoriesPagesUtil
 
     public async ValueTask Update(string owner, string repo, ReposUpdateInformationAboutPagesSiteRequest request, CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Updating GitHub Pages site for repo ({owner}/{repo})...", owner, repo);
+        GitHubRepositoriesPagesLog.Update(_logger, owner, repo, null);
 
         GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
         PagesRequestBuilder? pagesClient = client.Repos[owner][repo].Pages;
@@ -74,7 +73,7 @@ public sealed class GitHubRepositoriesPagesUtil : IGitHubRepositoriesPagesUtil
 
     public async ValueTask Delete(string owner, string repo, CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Deleting GitHub Pages site for repo ({owner}/{repo})...", owner, repo);
+        GitHubRepositoriesPagesLog.Delete(_logger, owner, repo, null);
 
         GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
         PagesRequestBuilder? pagesClient = client.Repos[owner][repo].Pages;
